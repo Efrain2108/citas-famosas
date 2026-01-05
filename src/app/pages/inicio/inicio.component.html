@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Citas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/configuraciones">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="container-cita" style="margin-top: 50px; text-align: center;">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title color="primary" *ngIf="citaActual">
+          {{ citaActual.frase }}
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content *ngIf="citaActual">
+        <p style="text-align: right;">— {{ citaActual.autor }}</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button routerLink="/gestion">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

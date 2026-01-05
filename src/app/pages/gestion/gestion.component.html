@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Gestión de Citas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Nueva Cita</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <form [formGroup]="fg" (ngSubmit)="guardarCita()">
+        <ion-item>
+          <ion-label position="stacked">Frase</ion-label>
+          <ion-textarea formControlName="frase" placeholder="Mínimo 5 caracteres"></ion-textarea>
+        </ion-item>
+        
+        <ion-item>
+          <ion-label position="stacked">Autor</ion-label>
+          <ion-input formControlName="autor" placeholder="Mínimo 2 caracteres"></ion-input>
+        </ion-item>
+
+        <ion-button expand="block" type="submit" [disabled]="fg.invalid" style="margin-top: 20px;">
+          AGREGAR CITA
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list>
+    <app-cita-card 
+      *ngFor="let c of listaCitas" 
+      [cita]="c" 
+      (borrarCita)="eliminar($event)">
+    </app-cita-card>
+  </ion-list>
+
+  <div *ngIf="listaCitas.length === 0" style="text-align: center; margin-top: 20px;">
+    <ion-text color="medium">No hay citas registradas.</ion-text>
+  </div>
+</ion-content>
